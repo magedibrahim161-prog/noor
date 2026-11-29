@@ -1,0 +1,1 @@
+go('home');if(location.hash.length>1){const h=location.hash.slice(1);if(h==='ruqyah')push(ruqyah);else if(h==='audio')push(audioLib);else if(h==='about')push(aboutApp);else if(h==='qibla'){go('salah');push(qibla)}else go(h)}
