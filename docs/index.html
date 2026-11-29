@@ -23,6 +23,7 @@ a{color:#9db8ff}footer{text-align:center;color:var(--m);margin-top:30px;font-siz
 <p class="lead">تطبيق إسلامي مجاني بدون إعلانات: القرآن، الصلاة، القبلة، الأذكار، والأحاديث، في مكان واحد.</p>
 <a class="btn" href="https://github.com/magedibrahim161-prog/noor/releases/latest/download/Noor.apk">⬇ تحميل التطبيق (APK)</a>
 <div class="sm">للأندرويد 6.0 أو أحدث · الحجم حوالي ٤ ميجا · النسخة 9.0</div>
+<div class="sm" id="dl" hidden></div>
 
 <div class="card"><h2>شاهد التطبيق</h2><div class="shots">
 <img src="shots/home.jpg" alt="الشاشة الرئيسية"><img src="shots/salah.jpg" alt="مواقيت الصلاة"><img src="shots/qibla.jpg" alt="اتجاه القبلة"><img src="shots/ruqyah.jpg" alt="الرقية الشرعية"><img src="shots/audio.jpg" alt="التلاوات بدون إنترنت"><img src="shots/quran.jpg" alt="القرآن الكريم"></div></div>
@@ -57,4 +58,6 @@ a{color:#9db8ff}footer{text-align:center;color:var(--m);margin-top:30px;font-siz
 «الكعبة المشرفة ليلاً» تصوير M sh شراونة محمد، ترخيص CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%81%D8%A9_%D9%84%D9%8A%D9%84%D8%A7%D9%8B.jpg">المصدر</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">الترخيص</a></p></div>
 
 <footer>نور Noor · صنع بحب · <a href="https://github.com/magedibrahim161-prog/noor">GitHub</a></footer>
-</div></body></html>
+</div><script>
+fetch("https://api.github.com/repos/magedibrahim161-prog/noor/releases").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count})});var e=document.getElementById("dl");e.textContent="عدد مرات التحميل: "+n.toLocaleString("ar-EG");e.hidden=false}).catch(function(){});
+</script></body></html>
