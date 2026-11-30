@@ -16,9 +16,9 @@ const TABS=[['home','الرئيسية'],['quran','القرآن'],['salah','ال�
 let tab='home',stack=[];
 function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('')}
 const VIEWS={};
-function go(t){stopAudio();closeSheet();quizState=null;tab=t;stack=[];VIEWS[t]();nav();M.scrollTop=0}
+function go(t){stopAudio(1);closeSheet();quizState=null;tab=t;stack=[];VIEWS[t]();nav();M.scrollTop=0}
 function push(fn){stack.push(fn);fn();M.scrollTop=0}
-function back(){stopAudio();closeSheet();if(stack.length){stack.pop();const f=stack[stack.length-1];if(f)f();else VIEWS[tab]();return true}return false}
+function back(){stopAudio(1);closeSheet();if(stack.length){stack.pop();const f=stack[stack.length-1];if(f)f();else VIEWS[tab]();return true}return false}
 window.onBack=()=>{if($('#sheet')){closeSheet();return true}if(quizState&&quizState.active){quizState=null;go('quiz');return true}return back()};
 const topbar=(t,sub)=>`<div class="top"><button class="back" onclick="back()">›</button><div><h1 style="margin:0;font-size:19px">${t}</h1>${sub?`<div class="mu">${sub}</div>`:''}</div></div>`;
 // sound + haptics
@@ -32,7 +32,7 @@ const RECS=[['ar.alafasy','مشاري العفاسي'],['ar.husary','محمود 
 const CUM=[0];QURAN.forEach(s=>CUM.push(CUM[CUM.length-1]+s.ayahs.length));
 const gidx=(n,i)=>CUM[n-1]+i;
 let au=null,cur=null;
-function stopAudio(){if(window.plStop)plStop();if(window.stopComp)stopComp();if(au){au.onended=null;au.onerror=null;au.pause();au=null}cur=null;document.querySelectorAll('.aya.pl').forEach(e=>e.classList.remove('pl'));const b=$('#pb');if(b)b.textContent='▶ استماع للسورة'}
+function stopAudio(k){if(!k&&window.plStop)plStop();if(window.stopComp)stopComp();if(au){au.onended=null;au.onerror=null;au.pause();au=null}cur=null;document.querySelectorAll('.aya.pl').forEach(e=>e.classList.remove('pl'));const b=$('#pb');if(b)b.textContent='▶ استماع للسورة'}
 function playAyah(n,i,chain){stopAudio();cur={n,i,chain};au=new Audio(`https://cdn.islamic.network/quran/audio/128/${S.rec}/${gidx(n,i)}.mp3`);const el=document.getElementById('a'+i);if(el){el.classList.add('pl');if(chain)el.scrollIntoView({block:'center',behavior:'smooth'})}const b=$('#pb');if(b&&chain)b.textContent='⏸ إيقاف';
  au.onended=()=>{const c=cur;if(c&&c.chain&&c.i<QURAN[c.n-1].ayahs.length)playAyah(c.n,c.i+1,true);else stopAudio()};
  au.onerror=()=>{stopAudio();toast(navigator.onLine===false?'لا يوجد اتصال بالإنترنت':'تعذر تشغيل الصوت من الخادم، جرّب مرة أخرى')};au.play().catch(()=>{stopAudio();toast('تعذر التشغيل، تأكد من الاتصال بالإنترنت')})}
