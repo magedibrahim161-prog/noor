@@ -2,13 +2,14 @@ package com.noor.app;
 import android.Manifest;import android.app.Activity;import android.app.NotificationManager;import android.content.Intent;import android.content.pm.PackageManager;import android.graphics.Color;import android.hardware.*;import android.location.*;import android.os.*;import android.view.*;import android.webkit.*;
 import java.io.*;import java.net.*;import java.util.*;
 public class MainActivity extends Activity implements SensorEventListener{
- WebView w;Handler H=new Handler(Looper.getMainLooper());
+ static MainActivity inst;WebView w;Handler H=new Handler(Looper.getMainLooper());
  SensorManager sm;float decl=0;long lastC=0;
  LocationManager lm;LocationListener ll;
  final Map<String,Boolean> cancel=new HashMap<>();
  void js(final String s){H.post(new Runnable(){public void run(){if(w!=null)w.evaluateJavascript(s,null);}});}
  File adir(){File d=new File(getFilesDir(),"audio");d.mkdirs();return d;}
  public class Bridge{
+  @JavascriptInterface public void mediaState(int s,String t){QuranService.state(MainActivity.this,s,t);}
   @JavascriptInterface public void vibrate(int ms){try{Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);if(Build.VERSION.SDK_INT>=26)v.vibrate(VibrationEffect.createOneShot(ms,VibrationEffect.DEFAULT_AMPLITUDE));else v.vibrate(ms);}catch(Exception e){}}
   @JavascriptInterface public void shareImage(String data){
    if(data==null||!data.startsWith("data:image/png;base64,")||data.length()>12000000)return;
@@ -78,10 +79,11 @@ public class MainActivity extends Activity implements SensorEventListener{
   float[] R=new float[9],o=new float[3];SensorManager.getRotationMatrixFromVector(R,e.values);SensorManager.getOrientation(R,o);
   double az=(Math.toDegrees(o[0])+decl+720)%360;js("window.onCompass&&window.onCompass("+az+")");}
  @Override public void onAccuracyChanged(Sensor s,int a){}
+ @Override protected void onDestroy(){if(inst==this)inst=null;QuranService.state(this,0,"");super.onDestroy();}
  @Override protected void onPause(){super.onPause();if(sm!=null)sm.unregisterListener(this);js("window.onPause&&window.onPause()");}
  @Override protected void onCreate(Bundle b){super.onCreate(b);
   getWindow().setStatusBarColor(Color.parseColor("#0A1030"));getWindow().setNavigationBarColor(Color.parseColor("#0d1440"));
-  w=new WebView(this);w.setBackgroundColor(Color.parseColor("#0A1030"));setContentView(w);
+  inst=this;w=new WebView(this);w.setBackgroundColor(Color.parseColor("#0A1030"));setContentView(w);
   WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);s.setAllowFileAccessFromFileURLs(true);s.setAllowUniversalAccessFromFileURLs(true);s.setMediaPlaybackRequiresUserGesture(false);s.setTextZoom(100);s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
   w.addJavascriptInterface(new Bridge(),"Android");w.setWebViewClient(new WebViewClient());w.setWebChromeClient(new WebChromeClient());
   w.loadUrl("file:///android_asset/index.html");}
