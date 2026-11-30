@@ -56,3 +56,12 @@ Author sources: https://ar.wikisource.org/wiki/مؤلف:أبو_إسحاق_الإ
 ## v13: native adhan playback
 
 The existing 42.1-second CC0 adhan clip now plays through a foreground media-playback service, with Stop in the notification, instead of notification-channel sound. It uses alarm volume and respects silent/vibrate, Do Not Disturb, blocked app notifications and audio-focus interruption. It does not change device volume or bypass DND. It is a short clip, not a complete adhan. Foreground service/media playback and wake-lock permissions support playback with the screen off. Real-device playback/background reliability remains unverified. Battery restrictions or denied notification/alarm permissions can prevent delivery.
+
+
+## v14: favourites, search, share images, full-screen adhan
+
+- Favourite ayahs and a reading-position marker are stored only on the device (local storage), never sent anywhere.
+- One search box covers the bundled Quran, Nawawi forty, Bukhari and Muslim texts, offline.
+- Share as image: a card is drawn on the device from the exact bundled Arabic text (ayah or hadith with its reference). Long texts split into numbered cards. Android's share sheet opens only when you tap Share; the image is handed to the chosen app through a temporary read-only permission, no storage permission, no upload.
+- Full-screen adhan: at adhan time a screen with the licensed Kaaba night photo and a Stop button appears over the lock screen (Android full-screen-intent). On Android 14+ this permission can be off; Settings shows its status and opens the system page. While the phone is in use, Android may show a heads-up notification instead; if the permission is denied it falls back to the normal notification. Not tested on a real phone.
+- Not included: the 99 names of Allah (no verified bundled source), and per-item hadith references for the adhkar (the bundled adhkar text has none).
