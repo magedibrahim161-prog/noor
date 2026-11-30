@@ -1,5 +1,5 @@
 // ---------- v10: tasbih, notifications, settings/theme, stories, nasheeds, update notice
-const APPV='11.0';
+const APPV='12.0';
 S.nf=Object.assign({adhan:false,pr:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},daily:false,dt:'08:00',dk:'mix',upd:true},S.nf||{});
 S.th=S.th||'dark';S.zm=S.zm||100;
 S.tas=Object.assign({p:0,c:0,t:33,tot:{}},S.tas||{});
@@ -68,12 +68,6 @@ function storyList(ci){const c=STORIES[ci];M.innerHTML=topbar(c[1])+c[2].map((s,
 function story(ci,si){const s=STORIES[ci][2][si];
  M.innerHTML=topbar(s[0],'من القرآن الكريم')+`<button class="btn tq" style="margin-bottom:12px" onclick="storyTaf(${ci},${si})">قراءة التفسير الميسر كاملًا للقصة</button><div class="row" style="margin-bottom:8px"><div class="sp"></div><div class="fsz"><button onclick="fs(-2)">أ-</button><button onclick="fs(2)">أ+</button></div></div>`+s[1].map(([n,a,b])=>{const q=QURAN[n-1];let h='';for(let i=a;i<=b;i++)h+=`<span class="aya" onclick="sheet(${n},${i},'m')">${q.ayahs[i-1]} <span class="n">${AD(i)}</span></span> `;
   return `<div class="card reader" style="--fs:${S.fs}px"><div class="mu" style="margin-bottom:6px">سورة ${q.name} · الآيات ${AD(a)}${b>a?'–'+AD(b):''}</div><div class="ayah" style="text-align:justify;text-align-last:center">${h}</div><div style="text-align:center;margin-top:8px"><button class="pill" onclick="push(()=>reader(${n},${a}))">📖 اقرأ السورة</button></div></div>`}).join('')}
-// ----- nasheeds (bundled, license-checked only)
-let nsA=null;
-function nasheeds(){M.innerHTML=topbar('الأناشيد','مرخّصة للاستخدام الحر فقط')+`<div class="card"><div class="row"><span style="font-size:30px">🎙️</span><div><b>الحمد لله (بالصوت فقط)</b><div class="mu">SyedsLife · ٣:١٠ · ترخيص CC BY 3.0</div></div></div><audio id="na" controls preload="none" src="nasheed/alhamdulillah.mp3" style="width:100%;margin-top:10px"></audio></div>
-<div class="card"><div class="mu" style="line-height:1.9">القسم صغير عمدًا: أغلب الأناشيد المنتشرة محمية بحقوق النشر، ولا نضع إلا ما ترخيصه يسمح بإعادة التوزيع. بدون موسيقى، صوت فقط. سنضيف المزيد كلما وجدنا ما ترخيصه واضح.<br><br><span dir="ltr" style="display:block;word-break:break-all">https://commons.wikimedia.org/wiki/File:Jawad_Syed_-_Alhamdulilah_(Vocal_Only_Nasheed).flac<br>https://creativecommons.org/licenses/by/3.0</span></div></div>`}
-const _stop=stopAudio;stopAudio=function(){_stop();const a=document.getElementById('na');if(a)a.pause()};
-const _pause=window.onPause;window.onPause=()=>{if(_pause)_pause();const a=document.getElementById('na');if(a)a.pause()};
 // ----- update notice
 function vnum(s){return String(s).replace(/^[^\d]*/,'').split('.').map(x=>parseInt(x,10)||0)}
 function newer(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
@@ -87,7 +81,7 @@ function updBanner(){if(!UPD||S.skipv===UPD.v)return'';return `<div class="card"
 function getUpd(){if(window.Android&&Android.openUrl)Android.openUrl(UPD.url);else window.open(UPD.url)}
 function skipUpd(){S.skipv=UPD.v;save();VIEWS.home()}
 window.addEventListener('load',()=>setTimeout(checkUpd,2500));
-Object.assign(window,{tasbih,tasTap,tasT,tasCustom,tasReset,tasP,settings,setTh,setZm,togNf,togPr,setDt,setDk,testNf,storiesHome,storyList,story,nasheeds,getUpd,skipUpd,updBanner});
+Object.assign(window,{tasbih,tasTap,tasT,tasCustom,tasReset,tasP,settings,setTh,setZm,togNf,togPr,setDt,setDk,testNf,storiesHome,storyList,story,getUpd,skipUpd,updBanner});
 
 async function storyTaf(ci,si){loading();try{await loadJS('tafsir_muyassar');const s=STORIES[ci][2][si];M.innerHTML=topbar(s[0],'التفسير الميسر، منقول دون إعادة صياغة')+'<div class="mu" style="line-height:1.9;margin-bottom:12px">هذا تفسير للآيات وليس رواية مؤلفة أو تسجيلًا صوتيًا. النص من التفسير الميسر المدمج، مع مرجع كل آية.</div>'+s[1].map(([n,a,b])=>{let h='';for(let i=a;i<=b;i++)h+='<div class="card"><div class="mu">سورة '+QURAN[n-1].name+' · آية '+AD(i)+'</div><div class="ayah" style="font-size:21px;margin:10px 0">'+QURAN[n-1].ayahs[i-1]+'</div><div style="font-size:18px;line-height:2">'+esc(TAF_M[n-1][i-1])+'</div></div>';return h}).join('')}catch(e){toast('تعذر تحميل التفسير')}}
 window.storyTaf=storyTaf;
