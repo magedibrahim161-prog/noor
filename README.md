@@ -102,3 +102,9 @@ The adhan screen shows the time with Western digits (e.g. 4:47 م) so it is not 
 - The adhan is now the 2:34 CC0 recording "Beautiful adhan.ogg" by Adam-synagda (unmodified), replacing the 42-second clip. No Fajr-specific recording with a clear licence was found, so Fajr uses the same adhan.
 - A new adhan trigger while the adhan is already playing is ignored, so the recording no longer restarts or overlaps.
 - The adhan screen closes with the audio. The licence of the audio is stated in About, this README and the page.
+
+## v21: Quran keeps playing in the background
+
+- Surah playback (Audio library) used to be paused on purpose when the screen locked or the app lost focus. It now continues with the screen off and while moving between app pages, and goes on to the next surah.
+- A foreground media service (with a CPU wake lock and Wi-Fi lock only while playing) keeps the process alive and shows a notification with pause/play and stop buttons.
+- Stopping or closing the app from recents stops playback. Not tested on a real phone yet.
