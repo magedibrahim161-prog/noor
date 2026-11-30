@@ -1,5 +1,5 @@
 // ---------- v10: tasbih, notifications, settings/theme, stories, nasheeds, update notice
-const APPV='12.0';
+const APPV='13.0';
 S.nf=Object.assign({adhan:false,pr:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},daily:false,dt:'08:00',dk:'mix',upd:true},S.nf||{});
 S.th=S.th||'dark';S.zm=S.zm||100;
 S.tas=Object.assign({p:0,c:0,t:33,tot:{}},S.tas||{});
@@ -50,7 +50,7 @@ ${N.adhan?`<div class="mu" style="margin:6px 0">يحتاج تحديد الموق
 <div class="card"><div class="row"><b>آية أو حديث أو ذكر يوميًا</b><div class="sp"></div>${sw(N.daily,'togNf(\'daily\')')}</div>
 ${N.daily?`<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><input type="time" value="${N.dt}" onchange="setDt(this.value)" style="background:#ffffff14;color:inherit;border:0;border-radius:12px;padding:8px;font:inherit">${[['mix','متنوع'],['ayah','آية'],['hadith','حديث'],['dhikr','ذكر']].map(x=>`<button class="pill ${N.dk===x[0]?'on':''}" onclick="setDk('${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}
 <div class="mu" style="margin-top:8px">المحتوى من القرآن والأربعين النووية والأذكار المدمجة في التطبيق.</div></div>
-${hasA()?`<div class="card"><button class="pill" onclick="testNf()">🔔 جرّب تنبيه الأذان الآن</button><div class="mu" style="margin-top:8px">لو التنبيهات لا تصل في وقتها: افتح إعدادات الهاتف ← البطارية ← نور ← «بدون قيود». ويُجدَّد جدول التنبيهات (٣٠ يومًا) كلما فتحت التطبيق.</div></div>`:''}
+${hasA()?`<div class="card"><button class="pill" onclick="testNf()">🔔 جرّب تنبيه الأذان الآن</button><div class="mu" style="margin-top:8px">الصوت مقطع أذان مدمج مدته ٤٢ ثانية، وليس أذانًا كاملًا. يعمل مع إيقاف من الإشعار. يحترم الصامت والاهتزاز وعدم الإزعاج، ويستخدم مستوى صوت المنبه. ارفع صوت المنبه واسمح بإشعارات نور. إذا رفضت إذن التنبيهات أول مرة، اضغط التجربة مرة أخرى بعد السماح.<br>لو التنبيهات لا تصل في وقتها: افتح إعدادات الهاتف ← البطارية ← نور ← «بدون قيود». ويُجدَّد جدول التنبيهات (٣٠ يومًا) كلما فتحت التطبيق.</div></div>`:''}
 <div class="card"><div class="row"><b>التحقق من التحديثات</b><div class="sp"></div>${sw(N.upd,'togNf(\'upd\')')}</div><div class="mu" style="margin-top:6px">عند فتح التطبيق، ومرة كل يوم تقريبًا في الخلفية (في تطبيق الأندرويد)، يسأل التطبيق GitHub عن آخر نسخة، وينبّهك إن وُجدت نسخة أحدث. لا يُرسل أي بيانات عنك، لكن GitHub يرى عنوان الاتصال (IP) كأي موقع. التثبيت يتم بضغطك أنت، فأندرويد لا يسمح بالتثبيت الصامت.</div></div>`}
 function setTh(v){S.th=v;save();applyTheme();settings()}
 function setZm(v){S.zm=v;save();applyTheme();settings()}
