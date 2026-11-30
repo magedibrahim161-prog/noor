@@ -22,7 +22,7 @@ The app is a WebView app: web assets in `assets/`, one Java activity in `src/`.
 - Background photos (cropped, recoloured), from Wikimedia Commons:
   - "Kaaba, Never still" by omar_chatriwala, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg
   - "الكعبة المشرفة ليلاً" by M sh شراونة محمد, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%81%D8%A9_%D9%84%D9%8A%D9%84%D8%A7%D9%8B.jpg
-- Adhan sound: "Adhan.ogg" by Aishatu98, CC0: https://commons.wikimedia.org/wiki/File:Adhan.ogg (volume normalised only)
+- Adhan sound: "Beautiful adhan.ogg" by Adam-synagda, CC0: https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg (unmodified)
 - Stories: ayahs are taken from the bundled Quran text, with the bundled Al-Muyassar tafsir; no outside narration.
 - Quran and hadith text from verified open data sets (see the in-app About screen).
 
@@ -96,3 +96,9 @@ The adhan screen shows the time with Western digits (e.g. 4:47 م) so it is not 
 - The background check is armed once (first run 1 hour later, then twice a day) instead of being pushed back on every app open. It is re-armed after reboot or an app update.
 - Settings has a "check now" button and shows the result of the last check, so a failure is visible.
 - Updates from before v19 still use the old check; v19 has to be installed by hand once.
+
+## v20: fuller adhan recording
+
+- The adhan is now the 2:34 CC0 recording "Beautiful adhan.ogg" by Adam-synagda (unmodified), replacing the 42-second clip. No Fajr-specific recording with a clear licence was found, so Fajr uses the same adhan.
+- A new adhan trigger while the adhan is already playing is ignored, so the recording no longer restarts or overlaps.
+- The adhan screen closes with the audio. The licence of the audio is stated in About, this README and the page.
