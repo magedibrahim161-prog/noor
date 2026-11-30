@@ -1,5 +1,5 @@
 package com.noor.app;
-import android.Manifest;import android.app.Activity;import android.content.pm.PackageManager;import android.graphics.Color;import android.hardware.*;import android.location.*;import android.os.*;import android.view.*;import android.webkit.*;
+import android.Manifest;import android.app.Activity;import android.app.NotificationManager;import android.content.Intent;import android.content.pm.PackageManager;import android.graphics.Color;import android.hardware.*;import android.location.*;import android.os.*;import android.view.*;import android.webkit.*;
 import java.io.*;import java.net.*;import java.util.*;
 public class MainActivity extends Activity implements SensorEventListener{
  WebView w;Handler H=new Handler(Looper.getMainLooper());
@@ -10,6 +10,14 @@ public class MainActivity extends Activity implements SensorEventListener{
  File adir(){File d=new File(getFilesDir(),"audio");d.mkdirs();return d;}
  public class Bridge{
   @JavascriptInterface public void vibrate(int ms){try{Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);if(Build.VERSION.SDK_INT>=26)v.vibrate(VibrationEffect.createOneShot(ms,VibrationEffect.DEFAULT_AMPLITUDE));else v.vibrate(ms);}catch(Exception e){}}
+  // ---- notifications (v10)
+  @JavascriptInterface public void setSchedule(String json){Sched.save(getApplicationContext(),json);}
+  @JavascriptInterface public void requestNotif(){H.post(new Runnable(){public void run(){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},8);}});}
+  @JavascriptInterface public boolean notifOk(){try{return ((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).areNotificationsEnabled();}catch(Exception e){return true;}}
+  @JavascriptInterface public boolean exactOk(){return Sched.exactOk(getApplicationContext());}
+  @JavascriptInterface public void testNotif(String kind,String title,String body){Sched.post(getApplicationContext(),kind,title,body,4242);}
+  @JavascriptInterface public void openUrl(String u){if(u==null||!u.startsWith("https://github.com/magedibrahim161-prog/noor/"))return;try{Intent i=new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(u));i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}catch(Exception e){}}
+  @JavascriptInterface public void setUpdCheck(boolean on){Sched.sp(getApplicationContext()).edit().putBoolean("upd",on).apply();UpdReceiver.arm(getApplicationContext());}
   // ---- location
   @JavascriptInterface public void requestLocation(){H.post(new Runnable(){public void run(){doLoc();}});}
   // ---- compass
