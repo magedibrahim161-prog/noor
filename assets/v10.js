@@ -1,5 +1,5 @@
 // ---------- v10: tasbih, notifications, settings/theme, stories, nasheeds, update notice
-const APPV='18.0';
+const APPV='19.0';
 S.nf=Object.assign({adhan:false,pr:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},daily:false,dt:'08:00',dk:'mix',upd:true},S.nf||{});
 S.th=S.th||'dark';S.zm=S.zm||100;
 S.tas=Object.assign({p:0,c:0,t:33,tot:{}},S.tas||{});
@@ -51,7 +51,7 @@ ${N.adhan?`<div class="mu" style="margin:6px 0">يحتاج تحديد الموق
 ${N.daily?`<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><input type="time" value="${N.dt}" onchange="setDt(this.value)" style="background:#ffffff14;color:inherit;border:0;border-radius:12px;padding:8px;font:inherit">${[['mix','متنوع'],['ayah','آية'],['hadith','حديث'],['dhikr','ذكر']].map(x=>`<button class="pill ${N.dk===x[0]?'on':''}" onclick="setDk('${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}
 <div class="mu" style="margin-top:8px">المحتوى من القرآن والأربعين النووية والأذكار المدمجة في التطبيق.</div></div>
 ${hasA()?`<div class="card"><b>شاشة الأذان</b><div class="mu" style="line-height:1.9;margin:8px 0">${Android.fullScreenOk&&Android.fullScreenOk()?'إذن ملء الشاشة متاح.':'قد تحتاج السماح بإشعارات ملء الشاشة.'} أندرويد قد يعرض بطاقة تنبيه بدل الشاشة الكاملة أثناء استخدام الهاتف. هذا إذن منبّه بملء الشاشة، وليس إذن الظهور فوق التطبيقات. اضغط التنبيه لفتح شاشة الأذان إن لم تفتح تلقائيًا.</div><button class="pill" onclick="Android.fullScreenSettings()">إعدادات إذن ملء الشاشة</button></div><div class="card"><button class="pill" onclick="testNf()">🔔 جرّب تنبيه الأذان الآن</button><div class="mu" style="margin-top:8px">الصوت مقطع أذان مدمج مدته ٤٢ ثانية، وليس أذانًا كاملًا. يعمل مع إيقاف من الإشعار. يحترم الصامت والاهتزاز وعدم الإزعاج، ويستخدم مستوى صوت المنبه. ارفع صوت المنبه واسمح بإشعارات نور. إذا رفضت إذن التنبيهات أول مرة، اضغط التجربة مرة أخرى بعد السماح.<br>لو التنبيهات لا تصل في وقتها: افتح إعدادات الهاتف ← البطارية ← نور ← «بدون قيود». ويُجدَّد جدول التنبيهات (٣٠ يومًا) كلما فتحت التطبيق.</div></div>`:''}
-<div class="card"><div class="row"><b>التحقق من التحديثات</b><div class="sp"></div>${sw(N.upd,'togNf(\'upd\')')}</div><div class="mu" style="margin-top:6px">عند فتح التطبيق، ومرة كل يوم تقريبًا في الخلفية (في تطبيق الأندرويد)، يسأل التطبيق GitHub عن آخر نسخة، وينبّهك إن وُجدت نسخة أحدث. لا يُرسل أي بيانات عنك، لكن GitHub يرى عنوان الاتصال (IP) كأي موقع. التثبيت يتم بضغطك أنت، فأندرويد لا يسمح بالتثبيت الصامت.</div></div>`}
+<div class="card"><div class="row"><b>التحقق من التحديثات</b><div class="sp"></div>${sw(N.upd,'togNf(\'upd\')')}</div><div class="mu" style="margin-top:6px">عند فتح التطبيق، ومرة كل يوم تقريبًا في الخلفية (في تطبيق الأندرويد)، يسأل التطبيق GitHub عن آخر نسخة، وينبّهك إن وُجدت نسخة أحدث. لا يُرسل أي بيانات عنك، لكن GitHub يرى عنوان الاتصال (IP) كأي موقع. التثبيت يتم بضغطك أنت، فأندرويد لا يسمح بالتثبيت الصامت. إن تعذّر سؤال واجهة GitHub يسأل صفحة المشروع على GitHub Pages.</div><div class="row" style="gap:8px;margin-top:10px"><button class="pill on" onclick="checkUpd(1)">تحقق من التحديث الآن</button></div><div class="mu" style="margin-top:6px">${S.updst?(S.updst.ok?'آخر فحص ناجح: '+new Date(S.updst.t).toLocaleString('ar-EG')+' · آخر نسخة منشورة '+esc(S.updst.tag):'آخر فحص فشل: '+esc(S.updst.err||'')):'لم يُفحص بعد'}</div></div>`}
 function setTh(v){S.th=v;save();applyTheme();settings()}
 function setZm(v){S.zm=v;save();applyTheme();settings()}
 function togNf(k){S.nf[k]=!S.nf[k];save();if(k==='upd')syncSched();if((k==='adhan'||k==='daily')&&S.nf[k]&&hasA()){Android.requestNotif();if(k==='adhan'&&!S.loc)toast('حدد موقعك من شاشة الصلاة أولًا')}syncSched();settings()}
@@ -71,17 +71,21 @@ function story(ci,si){const s=STORIES[ci][2][si];
 // ----- update notice
 function vnum(s){return String(s).replace(/^[^\d]*/,'').split('.').map(x=>parseInt(x,10)||0)}
 function newer(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
-let UPD=null;
-function checkUpd(){if(!S.nf.upd||!navigator.onLine||!window.fetch)return;
- fetch('https://api.github.com/repos/magedibrahim161-prog/noor/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
-  if(!j||!j.tag_name||!newer(j.tag_name,APPV))return;const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
-  UPD={v:String(j.tag_name).replace(/^v/i,''),url:a?a.browser_download_url:'https://github.com/magedibrahim161-prog/noor/releases/latest/download/Noor.apk'};
-  if(S.skipv===UPD.v)return;if(tab==='home'&&!stack.length)VIEWS.home()}).catch(()=>{})}
+let UPD=null,LASTCHK=0;
+const UAPI='https://api.github.com/repos/magedibrahim161-prog/noor/releases/latest',UVER='https://magedibrahim161-prog.github.io/noor/version.json';
+function latestInfo(){return fetch(UAPI,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('api '+r.status);return r.json()}).then(j=>{const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));return{tag:j.tag_name,url:a?a.browser_download_url:null,src:'api'}}).catch(()=>fetch(UVER+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('ver '+r.status);return r.json()}).then(j=>({tag:'v'+j.v,url:null,src:'file'})))}
+function checkUpd(manual){if(!S.nf.upd&&!manual)return;if(!window.fetch){if(manual)toast('تعذر الفحص');return}LASTCHK=Date.now();
+ return latestInfo().then(i=>{S.updst={t:Date.now(),ok:1,tag:i.tag,src:i.src};save();
+  if(!i.tag||!newer(i.tag,APPV)){UPD=null;if(manual)toast('أنت على آخر نسخة ('+APPV+')');return}
+  UPD={v:String(i.tag).replace(/^v/i,''),url:i.url||'https://github.com/magedibrahim161-prog/noor/releases/latest/download/Noor.apk'};
+  if(manual&&S.skipv===UPD.v){S.skipv='';save()}
+  if(S.skipv===UPD.v)return;if(manual){toast('يوجد تحديث: '+UPD.v);settings();return}if(tab==='home'&&!stack.length)VIEWS.home()}).catch(e=>{S.updst={t:Date.now(),ok:0,err:String(e&&e.message||e)};save();if(manual)toast('تعذر الفحص: تأكد من الإنترنت')})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LASTCHK>36e5)checkUpd()});
 function updBanner(){if(!UPD||S.skipv===UPD.v)return'';return `<div class="card" style="border-color:var(--tq)"><b>🆕 يوجد تحديث للتطبيق: ${AD(UPD.v)}</b><div class="mu" style="margin:4px 0 10px">اضغط تحميل ثم ثبّت النسخة الجديدة فوق القديمة، وبياناتك تبقى. أندرويد لا يسمح بالتثبيت التلقائي، فالتثبيت بضغطتك.</div><div class="row" style="gap:8px"><button class="pill on" onclick="getUpd()">⬇️ تحميل التحديث</button><button class="pill" onclick="skipUpd()">لاحقًا</button></div></div>`}
 function getUpd(){if(window.Android&&Android.openUrl)Android.openUrl(UPD.url);else window.open(UPD.url)}
 function skipUpd(){S.skipv=UPD.v;save();VIEWS.home()}
-window.addEventListener('load',()=>setTimeout(checkUpd,2500));
-Object.assign(window,{tasbih,tasTap,tasT,tasCustom,tasReset,tasP,settings,setTh,setZm,togNf,togPr,setDt,setDk,testNf,storiesHome,storyList,story,getUpd,skipUpd,updBanner});
+window.addEventListener('load',()=>setTimeout(()=>checkUpd(),2500));
+Object.assign(window,{tasbih,tasTap,tasT,tasCustom,tasReset,tasP,settings,setTh,setZm,togNf,togPr,setDt,setDk,testNf,storiesHome,storyList,story,getUpd,skipUpd,updBanner,checkUpd});
 
 async function storyTaf(ci,si){loading();try{await loadJS('tafsir_muyassar');const s=STORIES[ci][2][si];M.innerHTML=topbar(s[0],'التفسير الميسر، منقول دون إعادة صياغة')+'<div class="mu" style="line-height:1.9;margin-bottom:12px">هذا تفسير للآيات وليس رواية مؤلفة أو تسجيلًا صوتيًا. النص من التفسير الميسر المدمج، مع مرجع كل آية.</div>'+s[1].map(([n,a,b])=>{let h='';for(let i=a;i<=b;i++)h+='<div class="card"><div class="mu">سورة '+QURAN[n-1].name+' · آية '+AD(i)+'</div><div class="ayah" style="font-size:21px;margin:10px 0">'+QURAN[n-1].ayahs[i-1]+'</div><div style="font-size:18px;line-height:2">'+esc(TAF_M[n-1][i-1])+'</div></div>';return h}).join('')}catch(e){toast('تعذر تحميل التفسير')}}
 window.storyTaf=storyTaf;
