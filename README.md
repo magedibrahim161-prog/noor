@@ -88,3 +88,11 @@ The full-screen adhan screen is now an original design drawn in HTML/SVG (`asset
 
 ## v18
 The adhan screen shows the time with Western digits (e.g. 4:47 م) so it is not confused with the Arabic-Indic digit five, which looks like a zero in the calligraphic font. The time is the device's local time when the screen opens.
+
+
+## v19: more reliable update check
+- The app asks GitHub's releases API for the latest version. If that fails (for example the unauthenticated API rate limit of 60 requests per hour per IP, common on shared mobile networks) it falls back to `docs/version.json` on the project page. Release checklist: update `docs/version.json` with every release.
+- The check also runs when you come back to the app (at most once an hour), not only on a cold start.
+- The background check is armed once (first run 1 hour later, then twice a day) instead of being pushed back on every app open. It is re-armed after reboot or an app update.
+- Settings has a "check now" button and shows the result of the last check, so a failure is visible.
+- Updates from before v19 still use the old check; v19 has to be installed by hand once.
