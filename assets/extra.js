@@ -27,14 +27,15 @@ function loadFiles(){aFiles={};if(!hasNative())return;try{JSON.parse(Android.dlL
 const isDown=(r,n)=>!!(aFiles[r]&&aFiles[r][n]);
 function surl(n){const r=recObj();return AUD_BASE+r[2]+n+'.mp3'}
 function lurl(n){return 'file://'+Android.audioDir()+'/'+aRec+'/'+n+'.mp3'}
-function plStop(){if(pl){pl.onended=null;pl.onerror=null;pl.pause();pl=null}plN=0}
+function nst(s){try{if(window.Android&&Android.mediaState)Android.mediaState(s,s&&plN&&QURAN[plN-1]?'سورة '+QURAN[plN-1].name:'')}catch(e){}}
+function plStop(q){if(pl){pl.onended=null;pl.onerror=null;pl.onplaying=null;pl.onpause=null;pl.pause();pl=null}plN=0;if(!q)nst(0)}
 window.plStop=plStop;
-function plPlay(n){stopAudio();plStop();plN=n;plLocal=hasNative()&&isDown(aRec,n);pl=new Audio(plLocal?lurl(n):surl(n));
+function plPlay(n){stopAudio(1);plStop(1);plN=n;plLocal=hasNative()&&isDown(aRec,n);pl=new Audio(plLocal?lurl(n):surl(n));
  pl.ontimeupdate=()=>{const b=$('#pbar');if(b&&pl&&pl.duration){b.value=pl.currentTime/pl.duration*1000;const t=$('#ptime');if(t)t.textContent=AD(fm(pl.currentTime))+' / '+AD(fm(pl.duration))}};
  pl.onended=()=>{if(n<114)plPlay(n+1);else{plStop();audioLib(true)}};
  pl.onerror=()=>{if(plLocal){plLocal=false;const p=new Audio(surl(n));plStop2(p,n)}else{plStop();toast(navigator.onLine===false?'لا يوجد اتصال بالإنترنت. حمّل السورة لتعمل بدونه':'تعذر تشغيل السورة من الخادم. جرّب مرة أخرى أو حمّلها');audioLib(true)}};
- pl.play().catch(()=>{});audioLib(true)}
-function plStop2(p,n){pl=p;plN=n;p.onended=()=>{if(n<114)plPlay(n+1)};p.play().catch(()=>{});audioLib(true)}
+ pl.onplaying=()=>nst(1);pl.onpause=()=>nst(2);pl.play().catch(()=>{});audioLib(true)}
+function plStop2(p,n){pl=p;plN=n;p.onplaying=()=>nst(1);p.onpause=()=>nst(2);p.onended=()=>{if(n<114)plPlay(n+1)};p.play().catch(()=>{});audioLib(true)}
 const fm=s=>{s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function plToggle(){if(!pl)return;if(pl.paused)pl.play();else pl.pause();audioLib(true)}
 function plSeek(v){if(pl&&pl.duration)pl.currentTime=v/1000*pl.duration}
@@ -56,7 +57,7 @@ function dlCancel(n){aQ=aQ.filter(q=>!(q[0]===aRec&&q[1]===n));delete aProg[aRec
 function dlAll(){if(!hasNative()){toast('التحميل متاح داخل التطبيق فقط');return}const o=recObj();let tot=0;for(let n=1;n<=114;n++)if(!isDown(aRec,n))tot+=o[3][n-1];if(!tot){toast('كل السور محمّلة');return}
  if(!aConfirm){aConfirm=true;audioLib(true);return}aConfirm=false;for(let n=1;n<=114;n++)if(!isDown(aRec,n)&&!aQ.some(q=>q[0]===aRec&&q[1]===n))aQ.push([aRec,n]);dlNext();audioLib(true)}
 function dlStopAll(){const cur=aCur;aQ=[];aProg={};if(cur)Android.dlCancel(cur[0]+'/'+cur[1]);aConfirm=false;audioLib(true)}
-function audioLib(keep){if(!keep){loadFiles();aConfirm=false}
+function audioLib(keep){if(keep&&!document.querySelector('#albody'))return;if(!keep){loadFiles();aConfirm=false}
  const o=recObj(),mine=aFiles[aRec]||{},cnt=Object.keys(mine).length,used=Object.values(mine).reduce((a,b)=>a+b,0);let rest=0;for(let n=1;n<=114;n++)if(!mine[n])rest+=o[3][n-1];
  const busy=aCur||aQ.length,sc=document.querySelector('#albody'),y=sc?M.scrollTop:0;
  M.innerHTML=topbar('التلاوات بدون إنترنت')+`<div id="albody"><div class="row" style="margin-bottom:10px;gap:6px;flex-wrap:wrap">${AUDIO.map(r=>`<button class="pill ${r[0]===aRec?'on':''}" onclick="selRec('${r[0]}')">${r[1]}</button>`).join('')}</div>
@@ -66,10 +67,10 @@ ${busy?`<button class="btn" style="margin-top:10px;background:linear-gradient(13
 ${pl?`<div class="card done" style="position:sticky;top:0;z-index:3"><div class="row"><b>سورة ${QURAN[plN-1].name}</b><span class="mu">${plLocal?'من الجهاز':'بث من الإنترنت'}</span><div class="sp"></div><button class="pill" onclick="plPlay(${Math.max(1,plN-1)})">⏮</button><button class="pill" onclick="plToggle()">${pl.paused?'▶':'⏸'}</button><button class="pill" onclick="plPlay(${Math.min(114,plN+1)})">⏭</button></div><input id="pbar" type="range" min="0" max="1000" value="0" style="width:100%;margin-top:8px" oninput="plSeek(this.value)"><div id="ptime" class="mu" style="text-align:center;direction:ltr">00:00 / 00:00</div></div>`:''}
 ${QURAN.map(s=>{const n=s.n,d=isDown(aRec,n),q=aQ.some(x=>x[0]===aRec&&x[1]===n),a=aCur&&aCur[0]===aRec&&aCur[1]===n;
  return `<div class="sur" style="${plN===n?'background:#2dd4bf22':''}"><div class="num" onclick="plPlay(${n})">${AD(n)}</div><div style="flex:1" onclick="plPlay(${n})"><b>${s.name}</b><div class="mu">${mb(o[3][n-1])} ميجا${d?' · محمّلة ✓':''}</div></div>${a?`<span class="pill" id="dp${n}" onclick="dlCancel(${n})">${AD(Math.round((aProg[aRec+n]||0)*100))}٪ ✕</span>`:q?`<span class="pill" onclick="dlCancel(${n})">في الانتظار ✕</span>`:d?`<button class="pill" onclick="dlDel(${n})">🗑</button>`:aFail[aRec+n]?`<button class="pill" style="background:#ff6b6b44" onclick="dlOne(${n})">⟳ إعادة</button>`:`<button class="pill" onclick="dlOne(${n})">⬇</button>`}<button class="pill" onclick="plPlay(${n})">▶</button></div>`}).join('')}
-<div class="mu" style="margin-top:10px">المصدر: المكتبة الصوتية mp3quran.net (روابط التلاوات متاحة للمطورين والزوار بحسب سياستهم). تُحفظ الملفات داخل التطبيق، وحذف التطبيق يحذفها. التشغيل يتوقف عند قفل الشاشة أو الخروج من هذه الصفحة.</div></div>`;
+<div class="mu" style="margin-top:10px">المصدر: المكتبة الصوتية mp3quran.net (روابط التلاوات متاحة للمطورين والزوار بحسب سياستهم). تُحفظ الملفات داخل التطبيق، وحذف التطبيق يحذفها. يستمر تشغيل السور عند قفل الشاشة أو التنقل بين صفحات التطبيق، وفي الإشعار أزرار إيقاف مؤقت وإيقاف.</div></div>`;
  if(keep)M.scrollTop=y}
-window.audioLib=audioLib;window.plPlay=plPlay;window.plToggle=plToggle;window.plSeek=plSeek;window.selRec=selRec;window.dlOne=dlOne;window.dlDel=dlDel;window.dlCancel=dlCancel;window.dlAll=dlAll;window.dlStopAll=dlStopAll;
-window.onPause=()=>{if(pl&&!pl.paused){pl.pause()}};
+window.plToggleBg=()=>{if(!pl)return;if(pl.paused)pl.play();else pl.pause();audioLib(true)};window.audioLib=audioLib;window.plPlay=plPlay;window.plToggle=plToggle;window.plSeek=plSeek;window.selRec=selRec;window.dlOne=dlOne;window.dlDel=dlDel;window.dlCancel=dlCancel;window.dlAll=dlAll;window.dlStopAll=dlStopAll;
+window.onPause=()=>{};
 // ----- home shortcuts
 function homeExtra(){let nx='';if(S.loc){try{const n=nextPrayer(S.loc);nx=`<button class="card" style="width:100%;text-align:right;color:inherit;font:inherit" onclick="go('salah')"><div class="row"><span style="font-size:28px">🕌</span><div><div class="mu">الصلاة القادمة · ${S.loc.name}</div><b>${n.l} ${fmtT(n.at,S.loc.tz||devTZ())}</b></div></div></button>`}catch(e){}}
  else nx=`<button class="card" style="width:100%;text-align:right;color:inherit;font:inherit" onclick="go('salah')"><div class="row"><span style="font-size:28px">🕌</span><div><b>مواقيت الصلاة والقبلة</b><div class="mu">حدد موقعك لتظهر لك المواقيت بدون إنترنت</div></div></div></button>`;
