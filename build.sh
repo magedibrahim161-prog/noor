@@ -5,7 +5,7 @@
 set -e
 : "${KS:?set KS}" "${KS_ALIAS:?set KS_ALIAS}" "${KS_PASS:?set KS_PASS}"
 SDK=${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}; BT=$SDK/build-tools/34.0.0; AJ=$SDK/platforms/android-34/android.jar
-VC=${VERSION_CODE:-14}; VN=${VERSION_NAME:-14.0}
+VC=${VERSION_CODE:-15}; VN=${VERSION_NAME:-15.0}
 rm -rf build; mkdir -p build/cls
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I $AJ --manifest AndroidManifest.xml -A assets --min-sdk-version 23 --target-sdk-version 34 --version-code $VC --version-name $VN build/res.zip
