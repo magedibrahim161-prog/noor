@@ -18,7 +18,7 @@ public class AdhanActivity extends Activity{
   TextView tv=new TextView(this);tv.setText("حان موعد الأذان");tv.setTextColor(Color.WHITE);tv.setTextSize(32);tv.setGravity(Gravity.CENTER);lay.addView(tv);
   Button stop=new Button(this);stop.setText("إيقاف الأذان");stop.setOnClickListener(v->stop());lay.addView(stop);setContentView(lay);
  }
- IntentFilter f=new IntentFilter("com.noor.app.ADHAN_DONE");if(Build.VERSION.SDK_INT>=33)registerReceiver(done,f,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(done,f);new Handler(Looper.getMainLooper()).postDelayed(()->finish(),65000);
+ IntentFilter f=new IntentFilter("com.noor.app.ADHAN_DONE");if(Build.VERSION.SDK_INT>=33)registerReceiver(done,f,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(done,f);new Handler(Looper.getMainLooper()).postDelayed(()->finish(),185000);
  }
  public void onBackPressed(){stop();}protected void onDestroy(){try{unregisterReceiver(done);}catch(Exception e){}super.onDestroy();}
 }
