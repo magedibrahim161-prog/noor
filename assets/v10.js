@@ -1,5 +1,5 @@
 // ---------- v10: tasbih, notifications, settings/theme, stories, nasheeds, update notice
-const APPV='14.0';
+const APPV='15.0';
 S.nf=Object.assign({adhan:false,pr:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},daily:false,dt:'08:00',dk:'mix',upd:true},S.nf||{});
 S.th=S.th||'dark';S.zm=S.zm||100;
 S.tas=Object.assign({p:0,c:0,t:33,tot:{}},S.tas||{});
