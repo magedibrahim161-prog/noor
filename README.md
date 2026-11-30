@@ -84,3 +84,7 @@ All three work offline; data stays in the app's local storage and is never sent 
 ## v17: new adhan screen
 
 The full-screen adhan screen is now an original design drawn in HTML/SVG (`assets/adhan.html`): dusk gradient that changes with the prayer, a mosque silhouette with dome, minarets and crescent, a faint geometric pattern, the prayer name in Arabic calligraphic type, the time and the place. No photo is used on it, so no image licence applies to this screen. Stop button unchanged. The screen is loaded in a local WebView, with navigation blocked and no network; only a `stop()` call is exposed to the page. Checked in desktop Chrome renders for all five prayers; not run on a real Android device.
+
+
+## v18
+The adhan screen shows the time with Western digits (e.g. 4:47 م) so it is not confused with the Arabic-Indic digit five, which looks like a zero in the calligraphic font. The time is the device's local time when the screen opens.
