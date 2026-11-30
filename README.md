@@ -45,3 +45,9 @@ Web UI and source-data consistency tested. Native Android notification/alarm del
 
 ## v12
 Removed the English nasheed and its home tile. No replacement Arabic recording has been verified for redistribution. Quran recitations and the adhan are unchanged.
+
+Text-only classical poetry replaces audio: Abu Ishaq al-Ilbiri (d.1068) and poems attributed to al-Shafii (d.820). Original texts are public domain. Source text is unchanged except verse-half grouping. Not Quran or hadith; attributions follow Wikisource, not a claim of manuscript verification.
+https://ar.wikisource.org/wiki/تفت_فؤادك_الأيام_فتا
+https://ar.wikisource.org/wiki/دع_الأيام_تفعل_ما_تشاء
+https://ar.wikisource.org/wiki/ولرب_نازلة_يضيق_لها_الفتى
+Author sources: https://ar.wikisource.org/wiki/مؤلف:أبو_إسحاق_الإلبيري and https://ar.wikisource.org/wiki/مؤلف:الإمام_الشافعي
