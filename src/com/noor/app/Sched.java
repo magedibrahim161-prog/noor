@@ -35,6 +35,7 @@ public class Sched{
   nm.createNotificationChannel(new NotificationChannel(CH_U,"تحديثات التطبيق",NotificationManager.IMPORTANCE_DEFAULT));
  }
  public static void post(Context c,String kind,String title,String body,int id){
+  if(kind.equals("adhan")){AdhanService.play(c,title,body);return;}
   try{channels(c);NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
    boolean ad=kind.equals("adhan");Notification.Builder b;
    if(Build.VERSION.SDK_INT>=26)b=new Notification.Builder(c,ad?CH_A:CH_D);else b=new Notification.Builder(c);
