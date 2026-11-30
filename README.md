@@ -29,3 +29,16 @@ The app is a WebView app: web assets in `assets/`, one Java activity in `src/`.
 
 ## License
 No source licence has been chosen yet. Photos keep their own licences above.
+
+
+## v11: optional leaderboard and local tools
+
+30 mixed quiz stages, 10 questions each (4 Quran, 3 hadith, 3 tafsir). Pass with 7/10. Difficulty is a heuristic based on question type and text length, not a calibrated assessment. Best-score improvements earn ranking points; replaying the same result does not. Questions come from bundled texts. After a small pool is exhausted, a question can repeat.
+
+Leaderboard is opt-in, display name only, no email or phone. Display name, score and highest level are visible to everyone. A random device key identifies the installation; its hash is stored in Cloudflare D1. The server receives the IP and keeps a daily hash for rate limiting; Cloudflare may process operational connection data. Delete your leaderboard record from the app before clearing app data or uninstalling, otherwise the device key is lost. Do not use personal information in a display name. Automatic name filtering and basic reporting are limited, not human moderation. Client-reported scores cannot be made cheat-proof; daily limits reduce abuse only. Free-tier quotas can temporarily stop the service. No advertising or analytics.
+
+Calendar uses the civil/tabular Islamic 30-year calculation, may differ by a day from local moon sighting, and starts dates at local midnight rather than sunset. Not an official Ramadan/Eid announcement. Khatma and daily habit tracker are manual and device-local, never sent to the leaderboard. Clearing app data removes them.
+
+Stories include a continuous Al-Muyassar tafsir reading mode, verbatim with verse references, not newly written narrative or audio narration. A long authenticated narrative library is not included.
+
+Web UI and source-data consistency tested. Native Android notification/alarm delivery still needs real-device testing.
