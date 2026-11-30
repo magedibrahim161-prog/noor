@@ -51,3 +51,8 @@ https://ar.wikisource.org/wiki/تفت_فؤادك_الأيام_فتا
 https://ar.wikisource.org/wiki/دع_الأيام_تفعل_ما_تشاء
 https://ar.wikisource.org/wiki/ولرب_نازلة_يضيق_لها_الفتى
 Author sources: https://ar.wikisource.org/wiki/مؤلف:أبو_إسحاق_الإلبيري and https://ar.wikisource.org/wiki/مؤلف:الإمام_الشافعي
+
+
+## v13: native adhan playback
+
+The existing 42.1-second CC0 adhan clip now plays through a foreground media-playback service, with Stop in the notification, instead of notification-channel sound. It uses alarm volume and respects silent/vibrate, Do Not Disturb, blocked app notifications and audio-focus interruption. It does not change device volume or bypass DND. It is a short clip, not a complete adhan. Foreground service/media playback and wake-lock permissions support playback with the screen off. Real-device playback/background reliability remains unverified. Battery restrictions or denied notification/alarm permissions can prevent delivery.
