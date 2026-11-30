@@ -70,3 +70,12 @@ The existing 42.1-second CC0 adhan clip now plays through a foreground media-pla
 ## v15: the 99 names of Allah
 
 New screen with Allah's name and the 99 names, each with a short meaning, searchable offline. Names and short meanings come from the HUSNA platform open data (https://husna.islamtab.com/data), licensed CC BY 4.0, attribution: HUSNA حُسنى. The list was cross-checked name by name against the Al-Walid ibn Muslim / Al-Tirmidhi list on Arabic Wikipedia (https://ar.wikipedia.org/wiki/أسماء_الله_الحسنى); all 100 entries match, with two spelling variants (المتعال/المتعالي, الرؤوف). The meanings were not re-verified one by one; they were spot-checked for agreement in sense. Scholars (as Arabic Wikipedia notes, citing Ibn Taymiyya) say this particular enumeration is not a text established from the Prophet, so the app says so. Meanings are short glosses, not a full tafsir.
+
+
+## v16: zakat, qada fasting counter, memorization review
+
+All three work offline; data stays in the app's local storage and is never sent anywhere.
+- Zakat calculator: you enter the gold (21k) and silver price per gram yourself, the app fetches no prices. Nisab 85 g of 21k gold (Dar al-Ifta al-Misriyyah: https://www.dar-alifta.org/ar/fatwa/details/18349) or 595 g of silver (Egyptian Ministry of Awqaf: https://awkafonline.gov.eg/content-sections/111/2839); rate 2.5%. It counts all gold/silver entered, so scholarly differences on worn jewellery are not modelled. A helper, not a fatwa. The one-lunar-year condition is a reminder, not tracked.
+- Qada counter: you enter how many days you owe; it counts days made up. It does not compute your missed days.
+- Memorization review: you add Quran ranges (max 30 ayahs); a simple spaced schedule (1, 3, 7, 14, 30 days) shows due ranges, text from the bundled mushaf, hidden until you reveal. It does not check your recitation.
+- Skipped: tasbih statistics (the existing tasbih is unchanged), hijri-date fasting calendar.
