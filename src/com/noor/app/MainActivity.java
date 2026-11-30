@@ -10,6 +10,16 @@ public class MainActivity extends Activity implements SensorEventListener{
  File adir(){File d=new File(getFilesDir(),"audio");d.mkdirs();return d;}
  public class Bridge{
   @JavascriptInterface public void vibrate(int ms){try{Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);if(Build.VERSION.SDK_INT>=26)v.vibrate(VibrationEffect.createOneShot(ms,VibrationEffect.DEFAULT_AMPLITUDE));else v.vibrate(ms);}catch(Exception e){}}
+  @JavascriptInterface public void shareImage(String data){
+   if(data==null||!data.startsWith("data:image/png;base64,")||data.length()>12000000)return;
+   try{byte[] bytes=android.util.Base64.decode(data.substring(22),android.util.Base64.DEFAULT);if(bytes.length<8||bytes[0]!=(byte)137||bytes[1]!=80||bytes[2]!=78||bytes[3]!=71)return;
+    File dir=new File(getCacheDir(),"share");dir.mkdirs();long cutoff=System.currentTimeMillis()-7L*86400000;File[] old=dir.listFiles();if(old!=null)for(File f:old)if(f.lastModified()<cutoff)f.delete();
+    byte[] rand=new byte[12];new java.security.SecureRandom().nextBytes(rand);StringBuilder name=new StringBuilder("noor-");for(byte b:rand)name.append(String.format("%02x",b&255));name.append(".png");File dest=new File(dir,name.toString());try(FileOutputStream out=new FileOutputStream(dest)){out.write(bytes);}
+    final android.net.Uri uri=android.net.Uri.parse("content://"+getPackageName()+".share/"+name);H.post(new Runnable(){public void run(){try{Intent i=new Intent(Intent.ACTION_SEND);i.setType("image/png");i.putExtra(Intent.EXTRA_STREAM,uri);i.setClipData(android.content.ClipData.newUri(getContentResolver(),"صورة نور",uri));i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(Intent.createChooser(i,"مشاركة صورة نور"));}catch(Exception e){js("toast('تعذر فتح المشاركة')");}}});
+   }catch(Exception e){js("toast('تعذر تجهيز المشاركة')");}
+  }
+  @JavascriptInterface public boolean fullScreenOk(){return Build.VERSION.SDK_INT<34||((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).canUseFullScreenIntent();}
+  @JavascriptInterface public void fullScreenSettings(){H.post(()->{try{Intent i;if(Build.VERSION.SDK_INT>=34)i=new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",android.net.Uri.parse("package:"+getPackageName()));else i=new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE",getPackageName());startActivity(i);}catch(Exception e){js("toast('افتح إعدادات إشعارات نور من الهاتف')");}});}
   // ---- notifications (v10)
   @JavascriptInterface public void setSchedule(String json){Sched.save(getApplicationContext(),json);}
   @JavascriptInterface public void requestNotif(){H.post(new Runnable(){public void run(){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},8);}});}
