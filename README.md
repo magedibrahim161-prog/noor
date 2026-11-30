@@ -79,3 +79,8 @@ All three work offline; data stays in the app's local storage and is never sent 
 - Qada counter: you enter how many days you owe; it counts days made up. It does not compute your missed days.
 - Memorization review: you add Quran ranges (max 30 ayahs); a simple spaced schedule (1, 3, 7, 14, 30 days) shows due ranges, text from the bundled mushaf, hidden until you reveal. It does not check your recitation.
 - Skipped: tasbih statistics (the existing tasbih is unchanged), hijri-date fasting calendar.
+
+
+## v17: new adhan screen
+
+The full-screen adhan screen is now an original design drawn in HTML/SVG (`assets/adhan.html`): dusk gradient that changes with the prayer, a mosque silhouette with dome, minarets and crescent, a faint geometric pattern, the prayer name in Arabic calligraphic type, the time and the place. No photo is used on it, so no image licence applies to this screen. Stop button unchanged. The screen is loaded in a local WebView, with navigation blocked and no network; only a `stop()` call is exposed to the page. Checked in desktop Chrome renders for all five prayers; not run on a real Android device.
